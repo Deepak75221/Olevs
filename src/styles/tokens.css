@@ -1,0 +1,43 @@
+/* Design tokens. Colours from the brief; gold is an accent, never a surface. */
+@theme {
+  --color-ink: #050505;
+  --color-bone: #f5f1e8;
+  --color-gold: #d8a84e;
+  --color-ash: #8d8d8d;
+  --color-abyss: #071525;
+  --color-steel: #252525;
+
+  --font-display: 'Bodoni Moda Variable', 'Bodoni Fallback', 'Bodoni 72', Didot, Georgia, serif;
+  --font-sans: 'Manrope Variable', 'Manrope Fallback', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-film: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Same query as FILM_WIDE_QUERY in src/data/breakpoints.ts. */
+@custom-variant wide (@media (min-width: 1024px) and (min-aspect-ratio: 1/1));
+/* Short portrait screens (e.g. 320×568): drop secondary detail. */
+@custom-variant short (@media (max-height: 700px) and (orientation: portrait));
+
+:root {
+  /* Fluid spacing: one gutter drives page margins and grid gaps. */
+  --gutter: clamp(1.25rem, 0.55rem + 3.4vw, 4.5rem);
+  --nav-h: clamp(3.75rem, 3.2rem + 1.6vw, 5rem);
+  --hairline: color-mix(in srgb, var(--color-bone) 18%, transparent);
+  --hairline-gold: color-mix(in srgb, var(--color-gold) 55%, transparent);
+}
+
+/* Metric-matched fallbacks keep the layout stable while web fonts load. */
+@font-face {
+  font-family: 'Bodoni Fallback';
+  src: local('Georgia');
+  size-adjust: 96%;
+  ascent-override: 92%;
+  descent-override: 24%;
+}
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial');
+  size-adjust: 103%;
+  ascent-override: 102%;
+  descent-override: 29%;
+}

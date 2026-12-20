@@ -1,0 +1,82 @@
+/*
+  A chapter is a tall section with a sticky, viewport-sized stage. The extra
+  height is the chapter's scroll length; the film behind is fixed. Sticky (not
+  ScrollTrigger pinning) keeps layout static: no pin spacers, no reflow.
+*/
+.chapter {
+  position: relative;
+  height: calc(var(--chapter-length, 200) * 1vh);
+}
+.chapter__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  padding: calc(var(--nav-h) + 1rem) var(--gutter) clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+  .chapter__stage {
+    /* Clear the chapter rail. */
+    padding-left: calc(var(--gutter) + 2.75rem);
+  }
+}
+
+/* Static still behind the stage, used only when motion is reduced. */
+.chapter__still {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  opacity: 0.55;
+}
+
+.film {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100lvh;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Reduced motion: normal document flow, no pinning, no scrub. */
+@media (prefers-reduced-motion: reduce) {
+  .chapter {
+    height: auto;
+  }
+  .chapter__stage {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+  @media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+    .chapter__still {
+      width: 50%;
+      left: auto;
+      right: 0;
+      opacity: 0.85;
+      mask-image: linear-gradient(to right, transparent, #000 35%);
+    }
+    .chapter--flip .chapter__still {
+      right: auto;
+      left: 0;
+      mask-image: linear-gradient(to left, transparent, #000 35%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Let stage content fill the screen-height stage as it does when pinned. */
+  .chapter__stage {
+    display: flex;
+    flex-direction: column;
+  }
+  .chapter__stage > div {
+    flex: 1 0 auto;
+  }
+}

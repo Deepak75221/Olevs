@@ -1,0 +1,80 @@
+/*
+  Serif for emotion, sans for information.
+  Scale steps are fluid between a 320px phone and a 1920px display.
+*/
+@layer components {
+  .t-display {
+    font-family: var(--font-display);
+    font-weight: 420;
+    font-size: clamp(3.6rem, 1.4rem + 12.6vw, 7.5rem);
+    line-height: 0.84;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    font-optical-sizing: auto;
+  }
+  .t-title {
+    font-family: var(--font-display);
+    font-weight: 420;
+    font-size: clamp(2.7rem, 1.6rem + 6.4vw, 5.5rem);
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .t-statement {
+    font-family: var(--font-display);
+    font-weight: 440;
+    font-size: clamp(1.2rem, 0.95rem + 1.25vw, 2.1rem);
+    line-height: 1.08;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+  .t-label {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--color-ash);
+  }
+  .t-body {
+    font-family: var(--font-sans);
+    font-size: clamp(0.875rem, 0.82rem + 0.2vw, 0.9688rem);
+    line-height: 1.7;
+    color: color-mix(in srgb, var(--color-bone) 62%, var(--color-ash));
+    max-width: 36ch;
+  }
+  .t-index {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    color: var(--color-gold);
+    font-variant-numeric: lining-nums;
+  }
+
+  /* Large type on the wide layout. */
+  @media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+    .t-display {
+      font-size: clamp(5.5rem, 0.8rem + 8.2vw, 12.5rem);
+    }
+    .t-title {
+      font-size: clamp(4rem, 0.6rem + 6vw, 9rem);
+    }
+    /* Wide screens: each authored line stays one line. */
+    .line {
+      white-space: nowrap;
+    }
+  }
+
+  /* A line of headline inside a clipping mask, for reveal animations. */
+  .line-mask {
+    display: block;
+    overflow: clip;
+    padding-block: 0.06em 0.02em;
+    margin-block: -0.06em -0.02em;
+  }
+  .line {
+    display: block;
+  }
+}

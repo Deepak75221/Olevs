@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="color-scheme" content="dark" />
+    <title>OLEVS — Time Beyond Limits</title>
+    <meta
+      name="description"
+      content="A cinematic journey through the OLEVS mechanical skeleton watch: dial, architecture, movement, case and bracelet."
+    />
+    <meta property="og:title" content="OLEVS — Time Beyond Limits" />
+    <meta property="og:image" content="/media/stills/hero.webp" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23050505'/><circle cx='32' cy='32' r='19' fill='none' stroke='%23D8A84E' stroke-width='3'/><path d='M32 32V18M32 32l9 6' stroke='%23F5F1E8' stroke-width='3' stroke-linecap='round'/></svg>" />
+
+    <!--
+      First film frame for the matching layout. The media query mirrors
+      FILM_WIDE_QUERY in src/data/breakpoints.ts and the `wide` CSS variant.
+      Skipped entirely under reduced motion, where no film is loaded.
+    -->
+    <link rel="preload" as="image" type="image/webp" href="/media/film/d/0000.webp"
+      media="(prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-aspect-ratio: 1/1)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href="/media/film/m/0000.webp"
+      media="(prefers-reduced-motion: no-preference) and (max-width: 1023.98px), (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 0.999/1)" fetchpriority="high" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding:2rem;color:#F5F1E8;font-family:system-ui">
+        OLEVS: Time beyond limits. This cinematic experience needs JavaScript.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
